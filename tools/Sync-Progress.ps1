@@ -29,13 +29,14 @@ function Write-SyncLog([string]$Message) {
 }
 
 $Repository = (Resolve-Path -LiteralPath $Repository).Path
-$root = Invoke-Git rev-parse --show-toplevel
-if ([IO.Path]::GetFullPath($root) -ne $Repository) {
+if ((Invoke-Git rev-parse --is-inside-work-tree) -ne 'true' -or
+    (Invoke-Git rev-parse --show-prefix) -or
+    (Invoke-Git rev-parse --git-dir) -cne '.git') {
     throw 'Repository must be the root of a dedicated progress checkout.'
 }
 
 # Each invocation owns one checkout for the duration of Git operations.
-$gitDir = Invoke-Git rev-parse --absolute-git-dir
+$gitDir = Join-Path $Repository '.git'
 $lock = [IO.File]::Open((Join-Path $gitDir 'axing-progress-sync.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
 try {
     $expected = 'https://github.com/tangzijing2006-collab/Axing-Progress.git'

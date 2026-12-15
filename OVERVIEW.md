@@ -10,4 +10,5 @@
 
 - [技术决策](decisions/0001-progress-repository.md)
 - [同步操作和验收方式](reports/SYNC.md)
+- [Claude 接入交接](reports/CLAUDE-HANDOFF.md)
 - [验收记录](reports/ACCEPTANCE.md)
