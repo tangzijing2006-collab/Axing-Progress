@@ -16,6 +16,6 @@
 | [mood-freetime.md](mood-freetime.md) | 情绪状态机与自由时间 v2 |
 | [b1-c-lines-paused.md](b1-c-lines-paused.md) | B1/C 线（暂停） |
 
-接入验收另见 [progress-onboarding.md](progress-onboarding.md)。
+接入验收另见 [progress-onboarding.md](progress-onboarding.md)；每次同步结果见 [sync-status.md](sync-status.md)。
 
 不在本目录的线路由其他执行方负责，见 [进度索引](../../OVERVIEW.md)。
