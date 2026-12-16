@@ -28,7 +28,7 @@
 
 ## 本地与云端部署分工
 
-- 实现 DeepSeek（返修由 Codex 直接写返修单）；Codex 复审、上线、每日只读巡检；Claude 只做语义决策与上线单最后核对；用户书面批准上线。
+- 实现 DeepSeek（返修由 Codex 直接写返修单）；Codex 复审、上线、每日只读巡检；Claude 只做语义决策与上线单最后核对；用户批准上线（书面 “Waitandsleep”）。
 - 上线前写 `RELEASE-LOCK`，核对现网 revision，容器层参数（内存、`NODE_OPTIONS`、MiniMax 配置）每次重建须列为必须一致项。
 - 密钥由用户填写，本会话不读取。
 
