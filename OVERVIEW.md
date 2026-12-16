@@ -25,3 +25,7 @@
 - [同步操作和验收方式](reports/SYNC.md)
 - [Claude 接入交接](reports/CLAUDE-HANDOFF.md)
 - [验收记录](reports/ACCEPTANCE.md)
+
+## 测试工具仓库
+
+阿星的独立私有测试工具仓库，由 Codex、Claude 和 ChatGPT 按统一规范维护，存放测试工具、合成数据及脱敏测试报告。Voice Lab 由 ChatGPT 后续上传。[Axing-Test-Tools](https://github.com/tangzijing2006-collab/Axing-Test-Tools)
