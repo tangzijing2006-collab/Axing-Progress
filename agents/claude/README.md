@@ -14,6 +14,7 @@
 | [call-line.md](call-line.md) | 通话线 |
 | [watch-anime.md](watch-anime.md) | 一起看番 |
 | [mood-freetime.md](mood-freetime.md) | 情绪状态机与自由时间 v2 |
+| [ft3-free-time.md](ft3-free-time.md) | 自由时间下一阶段 FT3 |
 | [b1-c-lines-paused.md](b1-c-lines-paused.md) | B1/C 线（暂停） |
 
 接入验收另见 [progress-onboarding.md](progress-onboarding.md)；每次同步结果见 [sync-status.md](sync-status.md)。
