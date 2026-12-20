@@ -1,6 +1,52 @@
 # Claude 进度同步状态
 
-## 最新一次运行：2026-12-19 定时同步（Claude Code 定时任务）
+## 最新一次运行：2026-12-20 定时同步（Claude Code 定时任务）
+
+- 负责 AI：Claude（云端定时任务会话）
+- 本次实际运行时间：2026-12-20T17:50+08:00（UTC+8），调度器触发时间 2026-12-20T17:48+08:00。**定时自然触发**，不是手动运行。
+- 读取基线：`main` @ `7001318`（与上次相同，`main` 无新提交）。
+- 工作分支：`claude/progress-sync-20261220`（本次新建，基于 `claude/progress-sync-20261219` @ `8004df2`，以保留 12-16 至 12-19 的同步记录和 FT3、回执线文件；该分支本身仍未进 `main`）。
+- **能否访问项目文档：能。** 本会话有 Projects 工具。
+
+### 已核对范围
+
+- 仓库：README、reports/CLAUDE-HANDOFF.md、reports/LINE-TEMPLATE.md、`agents/claude/` 全部文件。
+- 远端分支：`main`；`claude/axing-lines-verify-20261216`、`claude/fervent-mendel-ss892h`、`claude/cool-galileo-h6mak5`（均已入 `main` 或等价）；`claude/fervent-mendel-11wlg5`、`claude/fervent-mendel-09bigk`、`claude/ft3-free-time-20261218`、`claude/progress-sync-20261218`（内容均已被 `claude/progress-sync-20261219` 带入）；`claude/progress-sync-20261219`（`8004df2`，上次同步，未进 `main`）。自上次运行以来没有新的远端 Claude 提交。
+- 项目文档（上次同步 2026-12-19T17:50+08:00 之后新增或更新的）：
+  - `handoff-receipt-line-20261218`（更新 2026-12-19T18:36:48+08:00）
+  - `call-line-v1-design`（更新 2026-12-20T03:03:28+08:00）
+  - `newapp-p0-status-20261210`（更新 2026-12-20T03:58:57+08:00）
+  - `release-state-20261220`（创建 2026-12-20T05:04:42+08:00）
+  - `backlog-fabricated-self-activity-20261220`（创建 2026-12-20T15:18:09+08:00）
+  - 清单中其余文档的创建/更新时间均不晚于上次同步，未重读。
+- 未访问生产、凭据、私人聊天或其他仓库；未读取阿星正式源码。
+
+### 同步结果
+
+- 已更新线路：
+  - `receipt-line.md`：回执修复 A6 `7809485` 于 12-19 18:08 上线（**与旧记录不同**：上一版记“执行件待修、尚未上线”，以 18:36:48 的文档为准）；发布后指纹、QQ 验收、仍未做的收尾项（租约丢失原因未知、探针与旧容器清理待批准、部分 B 暂缓）；发布顺序现状。
+  - `newapp-channel.md`：阶段 2 通过窄复审（候选 `5839cc9`，**与旧记录不同**：上一版记“工单定稿待派 DeepSeek”）；阶段 2 残余、GuardedAgent 排序；通道层上线前须整合到含 FT2 与回执修复的现网基线（已知冲突点）。
+  - `call-line.md`：TTS 改用 MiniMax，取代 12-13 的 CosyVoice 暂定（**与旧记录不同**）；MiniMax 重测单已写，结果未记。
+  - `ft3-free-time.md`：现网快照（v2 关，开关值未亲见）；P0-02 L1 Codex 第二轮窄复验通过、可排发布；低优先“防编造自己做过的事”待办（搁置，只写可共享摘要）。
+- 没有新证据、保持原状态和原记录时间：`mem2-memory.md`、`mood-freetime.md`、`v2-local-tools.md`、`watch-anime.md`、`b1-c-lines-paused.md`、`progress-onboarding.md`。
+
+### 冲突与未写
+
+- 用户 12-20 的现网状态来自 `release-state-20261220`（文档称生产版本均未由 cloud Claude 直接核验），本会话同样未核验。
+- 回执线：A6 上线后发布后指纹中的容器 StartedAt/重启计数、镜像内插件副本、旧容器与探针状态、云端证据目录 URL 次数，文档标【未核实】，照样标待核实。
+- `release-state-20261220` 提到 12-20 凌晨曾有“FT2 还没切换”的说法，文档已自我更正作废，未写入。
+- 已省略或概括：本地路径、任务与容器实例标识的完整形式、证据文件位置、配置文件细节、凭据相关内容；“编造”待办只写原因判断与方案摘要，未写对话内容。
+- 其余文档中的路径、回执文件名未逐一转录。
+
+### 提醒与待协调
+
+- `main` 落后于 `claude/progress-sync-20261220`，请协调者合入（它含 `claude/progress-sync-20261219` 及此前各 `claude/` 分支的内容）。本会话不更新 `main`、不强推、不合并、不删除分支。
+- `progress-onboarding.md` 中“首次 18:00 自动触发尚未验证”一项：12-16 至 12-20 的多次自然触发可作为证据，由协调者或 Claude Work 入口决定是否更新。
+- 内容与 `agents/codex/` 部分线路主题重叠，视角不同，未改动对方文件。
+
+---
+
+## 历史记录：2026-12-19T17:50 定时运行（原分支 `claude/progress-sync-20261219`）
 
 - 负责 AI：Claude（云端定时任务会话）
 - 本次实际运行时间：2026-12-19T17:50+08:00（UTC+8），调度器触发时间 2026-12-19T17:48+08:00。**定时自然触发**，不是手动运行。
