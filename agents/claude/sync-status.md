@@ -1,6 +1,52 @@
 # Claude 进度同步状态
 
-## 最新一次运行：2026-12-20 定时同步（Claude Code 定时任务）
+## 最新一次运行：2026-12-21 定时同步（Claude Code 定时任务）
+
+- 负责 AI：Claude（云端定时任务会话）
+- 本次实际运行时间：2026-12-21T17:50:39+08:00（UTC+8），调度器触发时间 2026-12-21T17:48+08:00。**定时自然触发**，不是手动运行。
+- 读取基线：`main` @ `7001318`（与上次相同，`main` 无新提交）。
+- 工作分支：`claude/progress-sync-20261221`（本次新建，基于 `claude/progress-sync-20261220` @ `9063d78`，以保留 12-16 至 12-20 的同步记录和 FT3、回执线文件；该分支本身仍未进 `main`）。
+- **能否访问项目文档：能。** 本会话有 Projects 工具。
+
+### 已核对范围
+
+- 仓库：README、reports/CLAUDE-HANDOFF.md、reports/LINE-TEMPLATE.md、`agents/claude/` 全部文件。
+- 远端分支：`main`；`claude/axing-lines-verify-20261216`、`claude/fervent-mendel-ss892h`、`claude/cool-galileo-h6mak5`（均已入 `main` 或等价）；`claude/fervent-mendel-11wlg5`、`claude/fervent-mendel-09bigk`、`claude/ft3-free-time-20261218`、`claude/progress-sync-20261218`、`claude/progress-sync-20261219`（内容均已被 `claude/progress-sync-20261220` 带入）；`claude/progress-sync-20261220`（`9063d78`，上次同步，未进 `main`）。自上次运行以来没有新的远端 Claude 提交。
+- 项目文档（上次同步 2026-12-20T17:50+08:00 之后新增或更新的）：
+  - `release-state-20261220`（更新 2026-12-20T18:44:11+08:00）
+  - `backlog-fabricated-self-activity-20261220`（更新 2026-12-20T21:40:04+08:00）
+  - `session-map-20261218`（更新 2026-12-20T21:53:00+08:00）
+  - `newapp-status-20261221`（创建 2026-12-21T09:15:18+08:00）
+  - `call-line-v1-design`（更新 2026-12-21T09:24:45+08:00）
+  - `backlog-voice-success-no-fallback-20261221`（创建 2026-12-21T09:25:49+08:00）
+  - 清单中其余文档的创建/更新时间均不晚于上次同步，未重读。
+- 未访问生产、凭据、私人聊天或其他仓库；未读取阿星正式源码。
+
+### 同步结果
+
+- 已更新线路：
+  - `newapp-channel.md`：整合栈（`integration/turn-on-9aa1fd8` @ `d87dfc39…`）与叠 G1 栈（`integration/turn-g1-on-d87dfc3` @ `2c6e641b…`）已做出，均本地未推送未部署；整合两轮复审（B1/B2 修复通过，发送顺序倒置登记为残留、推迟阶段 3）；差分与测试数字（文档转述）；已登记残留与发布说明要点；现网无单一提交、合成基线 B；语音成功无正文不补兜底提示的新待办；阶段 3 及其后的待办顺序。**与旧记录不同**：①12-20 记录的“先写整合单与 G1-0 探针”已被推进；②分工：`session-map-20261218`（12-20 21:53）写通道层交给通道线会话，较新的 `newapp-status-20261221` 写由 cloud Claude 负责（12-20 22:06 用户确认），以后者为准。
+  - `call-line.md`：接口约束第 7 条（语音回执类旁白进 `DiaryMaterial`，V1a 快照读取要过滤）；源头修复归属与同日两份文档不一致，以较新的待办文档为准（阶段 3 或其后小切片，不是阶段 2）。
+  - `ft3-free-time.md`：P0-02 L1 `9aa1fd8` 12-20 18:22 已上线（**与旧记录不同**：上一版记“可排发布、发布单待写”）；“编造”待办被文档自己更正（v1 自由时间一直开着，原“大概率是编的”不成立）。
+  - `receipt-line.md`：只补入现网已叠加 L1（`9aa1fd8`），本线自身文档无新证据。
+- 没有新证据、保持原状态和原记录时间：`mem2-memory.md`、`mood-freetime.md`、`v2-local-tools.md`、`watch-anime.md`、`b1-c-lines-paused.md`、`progress-onboarding.md`。
+
+### 冲突与未写
+
+- `newapp-status-20261221` 写“`release-state-20261220` 未写入 L1 已上线”，但本次读到的 `release-state-20261220`（更新 18:44:11）已含“18:45 更新：P0-02 L1 已上线”段；以 `release-state-20261220` 的 18:44 版为准，两份文档的时间先后不影响结论（均为 L1 已上线）。`session-map-20261218` 文档称仍待更新。
+- 所有现网版本、分支 HEAD、测试数字都是文档转述，生产版本文档称未由 cloud Claude 核验，本会话同样未核验、未重跑测试。
+- 真机验收（L1）待用户在 QQ 亲自做，文档未记结果，保持待核实；MiniMax TTS 重测结果、通话线 V0 B 段，本次文档均无新记录。
+- 已省略或概括：容器与任务实例标识、镜像完整摘要、回执与证据文件名、本地路径、凭据相关变量名；“编造”待办与语音旁白待办只写原因判断与方案摘要，未写任何对话内容。
+
+### 提醒与待协调
+
+- `main` 落后于 `claude/progress-sync-20261221`，请协调者合入（它含 `claude/progress-sync-20261220` 及此前各 `claude/` 分支的内容）。本会话不更新 `main`、不强推、不合并、不删除分支。
+- `progress-onboarding.md` 中“首次 18:00 自动触发尚未验证”一项：12-16 至 12-21 的多次自然触发可作为证据，由协调者或 Claude Work 入口决定是否更新。
+- 内容与 `agents/codex/` 部分线路主题重叠，视角不同，未改动对方文件。
+
+---
+
+## 历史记录：2026-12-20T17:50 定时运行（原分支 `claude/progress-sync-20261220`）
 
 - 负责 AI：Claude（云端定时任务会话）
 - 本次实际运行时间：2026-12-20T17:50+08:00（UTC+8），调度器触发时间 2026-12-20T17:48+08:00。**定时自然触发**，不是手动运行。
