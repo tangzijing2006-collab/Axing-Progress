@@ -1,6 +1,44 @@
 # Claude 进度同步状态
 
-## 最新一次运行：2026-12-22 手动同步（用户在会话中说“同步一下”）
+## 最新一次运行：2026-12-22T17:50 定时运行
+
+- 负责 AI：Claude（云端定时任务会话）
+- 本次实际运行时间：2026-12-22T17:50+08:00（UTC+8），调度器触发时间 2026-12-22T17:48+08:00。**定时自然触发**，不是手动运行。
+- 读取基线：`main` @ `7001318`（无新提交）。
+- 工作分支：`claude/progress-sync-20261222-1800`（本次新建，基于 `claude/progress-sync-20261222` @ `8152200`，以保留 12-16 至 12-22 的同步记录；该分支链仍未进 `main`）。
+- **能否访问项目文档：能。** 本会话有 Projects 工具。
+
+### 已核对范围
+
+- 仓库：README、reports/CLAUDE-HANDOFF.md、reports/LINE-TEMPLATE.md、`agents/claude/` 全部文件。
+- 远端分支：`main`；`claude/axing-lines-verify-20261216`、`claude/fervent-mendel-ss892h`、`claude/cool-galileo-h6mak5`（均已入 `main` 或等价）；`claude/fervent-mendel-11wlg5`、`claude/fervent-mendel-09bigk`、`claude/ft3-free-time-20261218`、`claude/progress-sync-20261218` 至 `claude/progress-sync-20261221`（内容均已被后一分支带入）；`claude/progress-sync-20261222`（`8152200`，上次同步，未进 `main`）。自上次运行以来没有新的远端 Claude 提交。
+- 项目文档（上次同步 2026-12-22T14:49+08:00 之后新增或更新的）：
+  - `decision-ft2-fix-first-20261222`（更新 2026-12-22T15:35:12+08:00，创建 14:47:18；上次只读到 14:47 版内容）
+  - 清单中其余文档的创建/更新时间均不晚于上次同步，未重读。
+- 未访问生产、凭据、私人聊天或其他仓库；未读取阿星正式源码。
+
+### 同步结果
+
+- 已更新线路：
+  - `ft3-free-time.md`：补入 15:31 跑完的隔离复现结果（未修的 `888b69a`、合成人设，12 轮 8 完成/4 轮 `free-ft-tool-failed`，4 次均为 `qqbot_own_page` 来源编号不认，对应修法 (c)；无 `web_search`/`web_fetch` 单页错误；`web_fetch` 策略拒绝 64 次、成功 11 次不致失败）。**与旧记录不同**：上一版（12-22 14:49）写“失败原因未查”，以 15:35 版文档为准；现网当天三次失败是否同因，文档明写仍是推断。
+- 没有新证据、保持原状态和原记录时间：`newapp-channel.md`（通道层暂停与 14:47 裁决无变化）、`receipt-line.md`、`call-line.md`、`mem2-memory.md`、`mood-freetime.md`、`v2-local-tools.md`、`watch-anime.md`、`b1-c-lines-paused.md`、`progress-onboarding.md`。
+
+### 冲突与未写
+
+- 三个 FT2 修复提交的内容、修法 (c) 的具体实现、构建与切换包是否已出：文档未写，待核实。
+- 隔离复现数字为文档转述，本会话未核验、未读证据文件；现网版本同样未核验。
+- 已省略：证据文件的本地路径、批准人姓名与批准串；未写任何对话或日记内容。
+- `handoff-channel-line-20261222` 与 `release-state-20261220` 的 Monitor 时间安排冲突（见下方 14:49 记录）仍未被后续文档解决，具体时间待核实。
+
+### 提醒与待协调
+
+- `main` 落后于 `claude/progress-sync-20261222-1800`，请协调者合入（它含此前各 `claude/progress-sync-*` 分支的内容）。本会话不更新 `main`、不强推、不合并、不删除分支。
+- `progress-onboarding.md` 中“首次 18:00 自动触发尚未验证”一项：12-16 至 12-22 的多次自然触发可作为证据，由协调者或 Claude Work 入口决定是否更新。
+- 与 `agents/codex/` 部分线路主题重叠，视角不同，未改动对方文件。
+
+---
+
+## 历史记录：2026-12-22T14:49 手动同步（原分支 `claude/progress-sync-20261222` @ `8152200`，用户在会话中说“同步一下”）
 
 - 负责 AI：Claude（云端会话）
 - 本次实际运行时间：2026-12-22T14:49+08:00 起（UTC+8）。**手动运行**，不是 18:00 定时自然触发；定时计划未改。
