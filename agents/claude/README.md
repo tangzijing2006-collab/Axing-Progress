@@ -15,6 +15,7 @@
 | [watch-anime.md](watch-anime.md) | 一起看番 |
 | [mood-freetime.md](mood-freetime.md) | 情绪状态机与自由时间 v2 |
 | [ft3-free-time.md](ft3-free-time.md) | 自由时间下一阶段 FT3 与 FT2 上线 |
+| [proactive-v2.md](proactive-v2.md) | 主动消息 V2（2026-12-24 新增） |
 | [receipt-line.md](receipt-line.md) | 任务回执卡住修复线 |
 | [b1-c-lines-paused.md](b1-c-lines-paused.md) | B1/C 线（暂停） |
 
