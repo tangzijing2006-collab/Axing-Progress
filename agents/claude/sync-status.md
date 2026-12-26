@@ -1,6 +1,46 @@
 # Claude 进度同步状态
 
-## 最新一次运行：2026-12-25T17:50 定时运行
+## 最新一次运行：2026-12-26T17:50 定时运行
+
+- 负责 AI：Claude（云端定时任务会话）
+- 本次实际运行时间：2026-12-26T17:48+08:00 起（UTC+8，调度器触发时间 17:48）。**定时自然触发**，不是手动运行。
+- 读取基线：`main` @ `1ecce38`（无新提交）；`claude/progress-sync-20261225` @ `2865d3c`（12-25 同步，含 12-24 同步，仍未进 `main`）。
+- 工作分支：`claude/progress-sync-20261226`（本次新建，基于 `claude/progress-sync-20261225` @ `2865d3c`，以保留 12-24、12-25 的同步记录）。
+- **能否访问项目文档：能。** 本会话有 Projects 工具。
+
+### 已核对范围
+
+- 仓库：README、reports/CLAUDE-HANDOFF.md、reports/LINE-TEMPLATE.md、`agents/claude/` 全部文件（按上次同步状态与线路文件核对；未改模板与交接文件）。
+- 远端分支：`main`；`claude/coord-sync-20261223`（与 `main` 同一提交）；`claude/progress-sync-20261218` 至 `claude/progress-sync-20261223`、`claude/progress-sync-20261222-1800`、`claude/axing-lines-verify-20261216`、`claude/fervent-mendel-ss892h`（此前核对均已被 `main` 包含）；`claude/progress-sync-20261224`（领先 `main` 1 个提交）、`claude/progress-sync-20261225`（领先 `main` 2 个提交，即 12-24、12-25 同步）；`claude/cool-galileo-h6mak5`、`claude/fervent-mendel-09bigk`、`claude/fervent-mendel-11wlg5`、`claude/ft3-free-time-20261218`（早期提交，此前几次已核对被更新内容覆盖，本次未再逐行比对）。自上次运行以来没有新的远端 Claude 提交。
+- 项目文档（上次同步 2026-12-25T17:48+08:00 之后新增或更新的；读取了全部。时间由项目元数据的 UTC 换算为 UTC+8）：
+  - `decision-build-with-stop-20261226`（创建 2026-12-26T00:22:37+08:00）
+  - `WORK-ORDER-CHANNEL-BUILD-STOPPED-20261226`（创建 2026-12-26T00:22:37+08:00）
+  - `WORK-ORDER-CHANNEL-BUILD-STOPPED-FIX1-20261226`（创建 2026-12-26T03:45:54+08:00）
+  - 清单中其余文档的创建/更新时间均不晚于上次同步，未重读。
+- 未访问生产、凭据、私人聊天或其他仓库；未读取阿星正式源码。
+
+### 同步结果
+
+- 已更新线路：
+  - `newapp-channel.md`：12-25 21:37 真实构建在内存门禁停下（可用 725 MiB < 912 MiB）；用户 12-26 00:20 决定改“停机构建”（接受阿星最长离线约两小时），旧批准一作废；停机构建包施工单与复审“不通过”后的 FIX1 返修单（F1 定时恢复授权核对、F2 保险残留不得释放发布锁等）。**与旧记录不同**：取代 12-25 记录的“签批准一后直接构建”。新增阻塞、未验证项与下一步。
+  - `mood-freetime.md`、`proactive-v2.md`、`mem2-memory.md`、`ft3-free-time.md`：各在“跨线路依赖”补一条 12-26 决定（后续发布设计按停机窗口方向走）；其余内容无新证据，保持原记录时间。
+- 没有新证据、保持原状态和原记录时间：`call-line.md`、`receipt-line.md`、`v2-local-tools.md`、`watch-anime.md`、`b1-c-lines-paused.md`、`progress-onboarding.md`。
+
+### 冲突与未写
+
+- 停机构建包初版的交付时间、回执 `RECEIPT-T4-CHANNEL-BUILD-STOPPED-20261226`、复审 `REVIEW-T4-CHANNEL-BUILD-STOPPED-20261226` 与 12-25 构建回执 `RECEIPT-CHANNEL-BUILD-20261225` 原文本会话**未读**，只写了施工单与返修单转述；FIX1 是否已执行、第二轮复审结果文档没有记录。
+- 最坏恢复耗时（复审估算近 70 分钟）与“约 2 小时 15 分/2 小时 22 分”等旧说法的最终数字文档未给，标待核。
+- 上次遗留的待核项（候选编号 `d5f7816` 与 `794fa92` 的关系、FETCH 最后监控结果、MEM3 分支 `09e62ea` 验证、通话线基线过期等）本次没有新证据，未改。
+- 已省略或概括：服务器内存与容器占用的具体运维路径、日志与回执目录名、包哈希与镜像标识、批准串；未写任何对话或日记内容。
+
+### 提醒与待协调
+
+- `main` 仍为 `1ecce38`，`claude/progress-sync-20261224`（`35f9dce`）、`claude/progress-sync-20261225`（`2865d3c`）与本次分支 `claude/progress-sync-20261226` 均未进 `main`，**请协调者合入**（本次分支包含 12-24、12-25 同步，合入本分支即可一并带入）。本会话不更新 `main`、不强推、不合并、不删除分支。
+- `progress-onboarding.md` 中“首次 18:00 自动触发尚未验证”一项：12-16 至 12-26 的多次自然触发可作为证据，由协调者或 Claude Work 入口决定是否更新。
+
+---
+
+## 历史记录：2026-12-25T17:50 定时运行（原分支 `claude/progress-sync-20261225` @ `2865d3c`）
 
 - 负责 AI：Claude（云端定时任务会话）
 - 本次实际运行时间：2026-12-25T17:48+08:00 起（UTC+8，调度器触发时间 17:48）。**定时自然触发**，不是手动运行。

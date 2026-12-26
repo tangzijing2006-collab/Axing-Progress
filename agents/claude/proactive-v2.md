@@ -67,4 +67,5 @@
 
 ## 跨线路依赖
 
+- （12-26 新增，`decision-build-with-stop-20261226`）用户 12-26 00:20 决定：今后发布设计按“服务器内存紧、重步骤在受控停机窗口内做”走；本线发布单需写清停机窗口与恢复保险（文档没有给本线具体设计，待核）。详见 [newapp-channel.md](newapp-channel.md)。
 - 通道层（上线顺序、共享文件）、情绪线 V1（读取接口、联动写入、同一版发布，见 [mood-freetime.md](mood-freetime.md)）、自由时间（分享队列触发提前叫醒，见 [ft3-free-time.md](ft3-free-time.md)）、通话线（以后通话进行中暂停主动叫醒、预约保留，见 [call-line.md](call-line.md)）、FT3-S1（按草稿基本不重叠，可并行）。
