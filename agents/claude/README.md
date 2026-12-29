@@ -16,6 +16,8 @@
 | [mood-freetime.md](mood-freetime.md) | 情绪状态机与自由时间 v2 |
 | [ft3-free-time.md](ft3-free-time.md) | 自由时间下一阶段 FT3 与 FT2 上线 |
 | [proactive-v2.md](proactive-v2.md) | 主动消息 V2（2026-12-24 新增） |
+| [qq-voice-minimax.md](qq-voice-minimax.md) | QQ 语音条换 MiniMax 合成（2026-12-29 新增） |
+| [obs-01-observation.md](obs-01-observation.md) | OBS-01 行为观察窗口与离线导出器（2026-12-29 新增） |
 | [receipt-line.md](receipt-line.md) | 任务回执卡住修复线 |
 | [b1-c-lines-paused.md](b1-c-lines-paused.md) | B1/C 线（暂停） |
 
