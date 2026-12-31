@@ -1,6 +1,46 @@
 # Claude 进度同步状态
 
-## 最新一次运行：2026-12-31 手动运行
+## 最新一次运行：2026-12-31T17:48 定时运行（分支 `claude/progress-sync-20261231-1748`，基于 `main` @ `6ab5f73`）
+
+- 负责 AI：Claude（云端定时任务会话）
+- 本次实际运行时间：2026-12-31T17:48+08:00 起（UTC+8，调度器触发时间 17:48）。**定时自然触发**，不是手动运行。
+- 读取基线：`main` @ `6ab5f73`（含 12-27 至 12-31 手动运行的全部 Claude 同步提交 `a8e8209`…`ec08569`，以及协调者的 Codex 记录提交）。远端 `claude/progress-sync-20261218` 至 `-20261231` 均已被 `main` 包含；**没有需要提示协调者合入的同步分支**。
+- 未进 `main` 的旧分支（均与本次无关、未改动）：`claude/cool-galileo-h6mak5`（12-15，线路初稿）、`claude/ft3-free-time-20261218`（12-18，FT3 线初稿）、`claude/fervent-mendel-09bigk`、`claude/fervent-mendel-11wlg5`（12-16/12-17，旧同步状态记录）。其内容已被后续同步取代，仅在此列出，供协调者决定是否清理。
+- **能否访问项目文档：能。** 本会话有 Projects 工具。
+
+### 已核对范围
+
+- 仓库：README、reports/CLAUDE-HANDOFF.md、reports/LINE-TEMPLATE.md、`agents/claude/` 全部文件（未改模板与交接文件）。
+- 项目文档（上次同步 2026-12-31T10:56+08:00 之后新增或更新的；读取了全部；时间由项目元数据 UTC 换算为 UTC+8）：
+  - `release-state-qq-voice-step2-20261231`（更新 12-31T11:58:41）
+  - `decision-switch-tool-review-20261231`（创建 12:03:48）
+  - `WORK-ORDER-SWITCH-TOOL-FIX2-20261231`（创建 12:46:32）
+  - `WORK-ORDER-SWITCH-TOOL-FIX3-20261231`（创建 14:50:16）
+  - `WORK-ORDER-SWITCH-TOOL-FIX4-20261231`（创建 16:02:12）
+  - `release-state-switch-tool-20261231`（创建 16:47:33）
+  - 清单中其余文档均不晚于上次同步，未重读。
+- 未访问生产、凭据、私人聊天或其他仓库；未读取阿星正式源码。
+
+### 同步结果
+
+- 已更新线路：
+  - `qq-voice-minimax.md`：语音第二步观察于 12-31 11:55 前后**提前结束**（原定 12:54），用户亲手删发布锁，判定完成、未触发回退；打开后约 11.6 小时 sendVoice 22 次，无 MiniMax 错误、无重复；剩余清理、修 `voicelog`、声线授权。**与旧记录不同**：01:34 记录写观察到 12:54 后删锁。
+  - `proactive-v2.md`、`mem2-memory.md`、`ft3-free-time.md`：开关工具（`EnableBoth`）复审链——12-31 12:03 用户决定改由独立 Claude Code 会话复审（Codex 额度用完）；FIX1、FIX2 复审不通过，FIX3 窄复审指出一处字段写死，FIX4 复审**通过**（16:50 记）；Linux 补跑通过；主机与 docker 为模拟，真实现网未验证；下一步等用户批准只读 Plan 与 h1 基线检查，**尚未碰生产，开关仍没有被打开的记录**。批准单要写明的事项已记入。**与旧记录不同**：02:18 记录写“Codex 复审 → 批准单”。
+- 没有新证据、保持原状态和原记录时间：`call-line.md`、`newapp-channel.md`、`mood-freetime.md`、`obs-01-observation.md`、`receipt-line.md`、`v2-local-tools.md`、`watch-anime.md`、`b1-c-lines-paused.md`、`progress-onboarding.md`。
+
+### 冲突与未写
+
+- 开关工具复审报告、FIX2–FIX4 回执原文都在本机目录、不在项目文档里，未读；FIX3 窄复审的结论字样（通过与否）单里没写，只写“指出了字段写死”，未写成不通过或通过。所有测试结论为项目文档转述，未核验。
+- 已省略：本机目录路径、包与包装器的校验和取值、容器编号与镜像哈希、旧 key 与环境变量取值；未写任何对话、日记或记忆内容。
+
+### 提醒与待协调
+
+- 无需协调者合入的 Claude 同步分支。`main` 上的 `agents/codex/` 为协调者提交，本次未改动。
+- 本次只推送 `claude/progress-sync-20261231-1748`，未动 `main`。
+
+---
+
+## 历史记录：2026-12-31 手动运行（已进 `main` @ `ec08569`）
 
 - 负责 AI：Claude（云端会话）
 - 本次实际运行时间：2026-12-31T10:56+08:00 起（UTC+8）。**手动运行**：用户在会话里当面要求“同步一下目前进度，然后推到 main”，**不是定时自然触发**；同步流程与定时相同。
