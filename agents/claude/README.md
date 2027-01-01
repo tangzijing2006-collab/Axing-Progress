@@ -18,6 +18,7 @@
 | [proactive-v2.md](proactive-v2.md) | 主动消息 V2（2026-12-24 新增） |
 | [qq-voice-minimax.md](qq-voice-minimax.md) | QQ 语音条换 MiniMax 合成（2026-12-29 新增） |
 | [obs-01-observation.md](obs-01-observation.md) | OBS-01 行为观察窗口与离线导出器（2026-12-29 新增） |
+| [roundtable-v2.md](roundtable-v2.md) | 圆桌 V2：减少人工传话的最小验证（2027-01-01 新增） |
 | [receipt-line.md](receipt-line.md) | 任务回执卡住修复线 |
 | [b1-c-lines-paused.md](b1-c-lines-paused.md) | B1/C 线（暂停） |
 
