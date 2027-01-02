@@ -1,6 +1,65 @@
 # Claude 进度同步状态
 
-## 最新一次运行：2027-01-01T17:48 定时运行（分支 `claude/progress-sync-20270101`，基于 `claude/progress-sync-20261231-1748` @ `741739e`）
+## 最新一次运行：2027-01-02T17:48 定时运行（分支 `claude/progress-sync-20270102`，基于 `claude/progress-sync-20270101` @ `eee2512`）
+
+- 负责 AI：Claude（云端定时任务会话）
+- 本次实际运行时间：2027-01-02T17:48+08:00 起（UTC+8，调度器触发时间 17:48）。**定时自然触发**，不是手动运行。
+- 读取基线：`main` @ `f4252d5`（协调者 Codex 记录提交，只改 `agents/codex/` 等）；`claude/progress-sync-20270101` @ `eee2512`（01-01 同步，含 12-31 17:48 的 `741739e`，领先 `main` 2 个提交，**仍未进 `main`**，本次工作分支基于它，所以已包含）。
+- 工作分支：`claude/progress-sync-20270102`（本次新建，基于 `eee2512`；未合入 `main` 上的 `cee77d0`、`f4252d5`，二者与本分支无文件重叠，合入时不会冲突）。
+- **能否访问项目文档：能。** 本会话有 Projects 工具。
+
+### 已核对范围
+
+- 仓库：README、reports/CLAUDE-HANDOFF.md、reports/LINE-TEMPLATE.md、`agents/claude/` 全部文件（未改模板与交接文件）。
+- 远端分支：除 `claude/progress-sync-20270101`（领先 2）外，`claude/progress-sync-20261218` 至 `-20261231`、`-20261231-1748` 的状态沿用上次核对（`-20261231-1748` 已被 `-20270101` 包含）；`claude/cool-galileo-h6mak5`（领先 1）、`claude/fervent-mendel-09bigk`（领先 2）、`claude/fervent-mendel-11wlg5`（领先 1）、`claude/ft3-free-time-20261218` 仍是 12-15 至 12-18 的早期提交，领先数与上次相同，本次未再逐行比对。自上次运行以来没有新的远端 Claude 提交；新出现远端分支 `gemini/progress-sync-20261231`（Gemini，非 Claude，未读）。
+- 项目文档（上次同步 2027-01-01T17:48+08:00 之后新增或更新的；读取了全部；时间由项目元数据 UTC 换算为 UTC+8）：
+  - `WORK-ORDER-SWITCH-TOOL-MOOD-PROACT-FIX1-20270101`（创建 01-01T18:20:17）
+  - `WORK-ORDER-Roundtable-V2-S0-FIX1-20270101`（创建 01-01T18:03:43）
+  - `WORK-ORDER-Roundtable-V2-S0-FIX2-20270101`（创建 01-01T18:37:46）
+  - `WORK-ORDER-SWITCH-TOOL-MOOD-PROACT-FIX2-20270102`（创建 01-02T00:19:47）
+  - `WORK-ORDER-Roundtable-V2-A1-ISO-20270101`（创建 01-01T21:24:57，更新 01-02T03:24:07）
+  - `roundtable-v2-a1-answer-key-20270102`（创建 01-02T03:25:15；**只读了计分规则，答案内容不写入仓库**）
+  - `roundtable-v2-a1-run1-20270102`（创建 01-02T04:22:25）
+  - `WORK-ORDER-Roundtable-V2-A1-WARN-20270102`（创建 01-02T04:27:58）
+  - `roundtable-v2-a1-pass-20270102`（创建 01-02T05:51:40）
+  - `roundtable-v2-a2-pass-20270102`（创建 01-02T05:53:28）
+  - `release-state-mood-proact-20270102`（创建 01-02T05:49:13，更新 17:05:34）
+  - `roundtable-v2-a3-prep-20270102`（创建 01-02T05:57:01）
+  - `roundtable-v2-a3-p1-result-20270102`（创建 01-02T06:18:57，更新 17:42:40）
+  - `WORK-ORDER-Roundtable-V2-A3-P15-20270102`（创建 01-02T06:20:03）
+  - `WORK-ORDER-Roundtable-V2-A3-P3Probe-20270102`（创建 01-02T17:24:00）
+  - `WORK-ORDER-CALL-V1-CLOUD-S0-20270102`（创建 01-02T17:22:54）
+  - `WORK-ORDER-CALL-BARGE-V2-20270102`（创建 01-02T17:36:26）
+  - `call-line-cloud-plan-20270102`（创建 01-02T17:42:03）
+  - `handoff-call-line-v1a-20261229`（更新 01-02T17:44:40）
+  - `WORK-ORDER-Roundtable-V2-A3-P3-20270102`（创建 01-02T17:45:24）
+  - 清单中其余文档均不晚于上次同步，未重读。
+- 未访问生产、凭据、私人聊天或其他仓库；未读取阿星正式源码。
+
+### 同步结果
+
+- 已更新线路：
+  - `roundtable-v2.md`：**文档记录的重大进展**——S0 经 FIX1、FIX2 两轮返工后按现状收尾（用户 01-01 决定，脱敏与限额提示的几处遗漏记为已知限制）；A1-ISO 通过（01-02 结单，工具隔离实际未验证）；**A1 第一次运行未通过**（开场告警不在白名单），放行一条逐字告警后**A1、A2 通过**，Codex 3/3、Claude 5/5 额度用尽，评审质量“可用”但材料小；A3 的 P1、P1.5 通过（权限配置实际挡住目录外读、登录文件、目录内写），P3 前置探测有结果（`apply_patch` 写不进，子代理须加参数才关得掉），P3 施工单 17:45 已出、无回执，P4 未放行。**与旧记录不同**：01-01 记录写“没有 S0 已被执行的记录、未做任何真实模型调用”。
+  - `proactive-v2.md`、`mood-freetime.md`：**第二批开关 `EnableBoth` 01-02 07:11（SGT）成功**（情绪 V1 + 主动消息自排程），FIX1/FIX2 返修与复审通过、打开前 persona 与 deps 两个卡点的处理、现配置哈希变为 `56b03229…`；用户 17:03 回报回复正常、`/mood` 有回应，17:05 截图显示打开后约 4.5 小时收到第一条主动消息。**与旧记录不同**：01-01 记录写“这两个开关没有被打开的记录”。发布锁仍在。
+  - `call-line.md`：用户 01-02 17:22 同意开云端一半，云端 S0 完成（能做、分 4 片），第 1 片实现单已写无回执；用户定的通话权限范围；打断改法试听版施工单；**MiniMax 联调 key 更正**——17:43 用户实测仍有效、是测试 key，可联调（设消费上限、用后删）。**与旧记录不同**：01-01 记录写“旧 key 已作废、需另申请”。
+- 没有新证据、保持原状态和原记录时间：`newapp-channel.md`、`v2-local-tools.md`、`watch-anime.md`、`obs-01-observation.md`、`receipt-line.md`、`b1-c-lines-paused.md`、`progress-onboarding.md`、`mem2-memory.md`、`ft3-free-time.md`、`qq-voice-minimax.md`（后三者仅受配置哈希变化间接影响，文档没写，未改）。
+
+### 冲突与未写
+
+- `WORK-ORDER-CALL-BARGE-V2-20270102`（17:36）写“本机旧 MiniMax key 已作废”，`handoff-call-line-v1a-20261229`（17:44 更新）改为“仍有效、是测试 key”，以较新者为准并在线路文件注明两个时间。
+- `roundtable-v2-a3-p1-result-20270102` 同一文档内既有“`apply_patch` 写不进”的探测结果，又有“`apply_patch` 能否写入未测”的待处理项，先后关系文档没写，照录并标【待核】。
+- 圆桌 V2：Codex 对 S0-FIX2、A1-WARN 的审核结论、A1 重跑的批准记录、各次运行的回执与总账、P3 探测与 P1 的本机报告原文都不在项目文档里，未读、未写成结论；所有哈希、次数、token 数、耗时均为项目文档转述，未核验。
+- 开关工具第二批：Plan 日志、复审报告、FIX1/FIX2 回执原文不在项目文档里，未读；现网状态为文档转述，未核验。发布锁是否已被用户删除，文档没写。配置哈希变化对语音回退工具、通话线基线的影响，文档没写，未写结论。
+- 已省略：本机与服务器目录路径、急停文件具体位置、容器与镜像编号、日志与包的完整校验和、A1 评分答案内容、探测文件中含的本机账户信息、第一条主动消息的内容；未写任何对话、日记、记忆或人设内容（人设核对只写了 verified/manual 与版本号）。
+
+### 提醒与待协调
+
+- **请协调者合入**：`claude/progress-sync-20270102`（基于 `claude/progress-sync-20270101`，已包含 `741739e`、`eee2512` 两次未进 `main` 的 Claude 同步），合入本分支即可一并带入；`main` 上的协调者提交本次未改动。
+- 本次只推送 `claude/progress-sync-20270102`，未动 `main`。
+
+---
+
+## 历史记录：2027-01-01T17:48 定时运行（分支 `claude/progress-sync-20270101`，基于 `claude/progress-sync-20261231-1748` @ `741739e`）
 
 - 负责 AI：Claude（云端定时任务会话）
 - 本次实际运行时间：2027-01-01T17:48+08:00 起（UTC+8，调度器触发时间 17:48）。**定时自然触发**，不是手动运行。
